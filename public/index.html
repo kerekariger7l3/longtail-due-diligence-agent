@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongTail Due-Diligence Agent — Solana token memos, powered by CoinGecko</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>🔍 LongTail Due-Diligence Agent</h1>
+    <p class="sub">Paste a Solana token ticker or contract address. The agent checks price, liquidity, volatility, supply and — with an API key — holders and mint authority, then writes a short memo with every figure linked to its source.</p>
+  </div>
+</header>
+<main class="wrap">
+  <form id="form" class="card">
+    <label>Token <span class="hint">ticker, CoinGecko id, or Solana contract address</span></label>
+    <input id="token" name="token" type="text" placeholder="e.g. BONK, solana, or DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" autocomplete="off" spellcheck="false">
+    <label>Your Solana wallet <span class="hint">optional — read-only exposure check, nothing is signed</span></label>
+    <input id="wallet" name="wallet" type="text" placeholder="e.g. Btg1oEAxDaRLBa88dtdF1xMMKMpDPWPEoxntBTwZv2Ej" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <button type="submit" id="go">Run due diligence →</button>
+      <span class="quick">Try:
+        <button type="button" data-token="BONK">BONK</button>
+        <button type="button" data-token="solana">SOL</button>
+        <button type="button" data-token="usd-coin">USDC</button>
+      </span>
+      <span id="mode" class="mode">mode: …</span>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+  </form>
+
+  <section id="memo" class="memo" hidden>
+    <div class="memo-head">
+      <img id="mIcon" alt="" hidden>
+      <div>
+        <h2><span id="mName"></span> <span id="mSymbol" class="sym"></span></h2>
+        <p class="meta"><span id="mVia"></span> · <a id="mLink" target="_blank" rel="noopener">CoinGecko page ↗</a></p>
+      </div>
+      <div class="price"><span id="mPrice"></span><span id="mChg" class="chg"></span></div>
+    </div>
+
+    <div id="mVerdict" class="verdict"></div>
+
+    <h3>Key figures</h3>
+    <dl id="mStats" class="stats"></dl>
+
+    <h3>Flags</h3>
+    <ul id="mFlags" class="flags"></ul>
+
+    <h3>Comparables <span class="hint" id="mCat"></span></h3>
+    <div id="mPeers" class="peers"></div>
+
+    <div id="mWallet" class="wallet" hidden></div>
+
+    <h3>Sources</h3>
+    <ul id="mSources" class="sources"></ul>
+    <p class="disclaimer" id="mDisclaimer"></p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Solana data read via CoinGecko onchain endpoints and the public Solana RPC (read-only) · Due-diligence memo, not financial advice.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
